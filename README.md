@@ -1,4 +1,4 @@
-# 🚀 my-terminal
+# my-terminal
 
 [![CI](https://github.com/AnnFengDeYe/my-terminal/actions/workflows/ci.yml/badge.svg)](https://github.com/AnnFengDeYe/my-terminal/actions/workflows/ci.yml)
 ![Shell](https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnu-bash&logoColor=white)
@@ -13,7 +13,7 @@
 
 支持 macOS、Debian、Ubuntu、Raspberry Pi OS、Arch Linux 和 Fedora。仓库统一管理 CLI 工具、终端字体和 dotfiles 软链接；默认入口不会直接写入系统，所有真实写入操作都需要显式确认，并会在覆盖前备份原配置。
 
-## 🖼️ Workspace 预览
+## Workspace 预览
 
 ![my-terminal workspace](assets/workspace-layout.jpg)
 
@@ -49,7 +49,7 @@ workplace
 
 启动时会自动检测当前终端尺寸并让 tmux workspace 铺满整个终端窗口；进入已有 workspace 时只同步窗口尺寸，保留当前 pane 比例和 zoom 状态，避免局部放大被恢复成默认布局。需要固定尺寸时可设置 `WORKSPACE_COLS` / `WORKSPACE_LINES`。
 
-### 🗂️ 每个项目一个 workspace
+### 每个项目一个 workspace
 
 `workplace` 默认进入全局唯一的日常 workspace。加上 `--project`（别名 `wp`）后，每个项目拥有自己的 workspace。“项目”指目录所在的 git 仓库，不在仓库内时就是目录本身，所以在仓库的任意子目录运行、或用 `--dir` 指向任意子目录，都会回到同一个 workspace。日常 workspace 和用 `--session` 命名的 workspace 即使在同一目录启动，也不会被当作该目录的项目 workspace。
 
@@ -66,7 +66,7 @@ workplace
 - 进入或切换到正在运行的 workspace 时，它保持原样：窗口、pane 和输入到一半的内容都不会变。
 - 如果系统里已有名为 `wp` 的命令（例如 WP-CLI），别名 `wp` 不会定义，请直接使用 `workplace --project`。
 
-### 🤖 Agent 窗口
+### Agent 窗口
 
 Agent 默认配置来自 `configs/workspace/agents.tsv`。仓库不会自动安装 Codex、Gemini 或其他 AI CLI；每个 pane 启动时只检测配置里的命令是否存在，存在才进入对应 CLI，不存在就提示并回到 shell。需要自定义时，可设置 `WORKSPACE_AGENT_CONFIG=/path/to/agents.tsv`，创建 `~/.config/my-terminal/workspace_agents.tsv`，或在项目内创建 `.my-terminal/agents.tsv`，格式如下：
 
@@ -110,7 +110,7 @@ wsend "先别提交" --no-enter               # 只粘贴，不回车
 
 **知道 agent 何时需要你。** agent 响铃时，状态栏里的 `2:agent` 会标记 `!` 并变色。如果所用的 CLI 不会响铃，可在 shell 配置里 `export WORKSPACE_AGENT_SILENCE=30`：agent 窗口安静 30 秒后标记 `~`，终端同时响铃一次。
 
-### 🔧 修复与重建
+### 修复与重建
 
 `workplace` 会启动或进入 workspace。进入已有 workspace 时，你会回到离开时的窗口和 pane，输入到一半的内容还在；同时会做轻量、非破坏性 repair：恢复被管理窗口的名称、顺序、tmux hooks 和 options，不会删除未知窗口，也不会终止正在运行的任务。
 
@@ -122,16 +122,16 @@ wsend "先别提交" --no-enter               # 只粘贴，不回车
 
 pane 边框上的名称由 workspace 保存，不会被程序通过转义序列改写的终端标题覆盖。
 
-## ✨ 核心特性
+## 核心特性
 
-- **🌍 跨平台安装**：自动识别系统并调用对应包管理器：Homebrew、apt、pacman 或 dnf。Linux 也可以手动指定 Homebrew。
-- **🛡️ 安全优先**：预览模式只读，不创建文件、不安装软件、不创建软链接。真实写入必须带 `--yes`，覆盖已有配置必须带 `--backup`。
-- **🧩 可恢复配置**：原有配置会备份到同目录，例如 `~/.zshrc.backup.20260507-160000`。
-- **🧪 自动化测试**：GitHub Actions 在 Ubuntu 和 macOS 上运行 Bash / zsh 语法检查、ShellCheck、临时 HOME 安全测试，以及 tmux workspace 测试。两套测试都可以在本地运行，不会碰你的配置和 tmux 会话。
-- **🤖 面向多 agent 的 workspace**：每个项目一个 workspace，agent 可在各自的 git worktree 里并行工作，一条命令向所有 agent 提问；项目内的 agent 配置必须先信任才会运行。
-- **🎭 隐私脱敏**：可将当前本机配置导入仓库副本，并只在仓库内执行敏感信息脱敏。
+- **跨平台安装**：自动识别系统并调用对应包管理器：Homebrew、apt、pacman 或 dnf。Linux 也可以手动指定 Homebrew。
+- **安全优先**：预览模式只读，不创建文件、不安装软件、不创建软链接。真实写入必须带 `--yes`，覆盖已有配置必须带 `--backup`。
+- **可恢复配置**：原有配置会备份到同目录，例如 `~/.zshrc.backup.20260507-160000`。
+- **自动化测试**：GitHub Actions 在 Ubuntu 和 macOS 上运行 Bash / zsh 语法检查、ShellCheck、临时 HOME 安全测试，以及 tmux workspace 测试。两套测试都可以在本地运行，不会碰你的配置和 tmux 会话。
+- **面向多 agent 的 workspace**：每个项目一个 workspace，agent 可在各自的 git worktree 里并行工作，一条命令向所有 agent 提问；项目内的 agent 配置必须先信任才会运行。
+- **隐私脱敏**：可将当前本机配置导入仓库副本，并只在仓库内执行敏感信息脱敏。
 
-## ⚡ 快速开始
+## 快速开始
 
 进入仓库目录，运行交互式菜单：
 
@@ -154,7 +154,7 @@ pane 边框上的名称由 workspace 保存，不会被程序通过转义序列�
 
 默认语言可在 [setup.conf](./setup.conf) 中修改。
 
-## 🧭 菜单功能
+## 菜单功能
 
 | 选项 | 功能 | 是否写入系统 |
 | --- | --- | --- |
@@ -166,11 +166,11 @@ pane 边框上的名称由 workspace 保存，不会被程序通过转义序列�
 | `l) 切换语言` | 在中文和英文菜单间切换 | 否 |
 | `0) 退出` | 退出安装器 | 否 |
 
-## 🧰 包含工具
+## 包含工具
 
 本仓库可自动安装并配置以下工具：
 
-**💻 核心 CLI / TUI**
+**核心 CLI / TUI**
 
 - **Shell 与提示符**：`zsh`、`zsh-syntax-highlighting`、`starship`
 - **命令行增强**：`eza`、`bat` / `batcat`、`zoxide`、`ripgrep`、`fd` / `fdfind`、`fzf`。Debian、Ubuntu 和 Raspberry Pi OS 把 `bat`、`fd` 安装成 `batcat`、`fdfind`，安装时会在 `~/.local/bin` 创建 `bat`、`fd` 链接，别名、fzf 预览、Yazi 和 LazyVim 才能找到它们。
@@ -178,15 +178,15 @@ pane 边框上的名称由 workspace 保存，不会被程序通过转义序列�
 - **终端与文件工作流**：`tmux`、`yazi`
 - **开发工具**：`neovim` / `nvim`、`lazygit`
 
-**🖥️ 可选 GUI 应用**
+**可选 GUI 应用**
 
 - **Ghostty**：需通过高级选项或 `--install-gui-apps` 安装。macOS 使用较大窗口配置；Linux / Raspberry Pi OS 使用 `70 x 20` 小窗口配置。
 
-**🔤 字体**
+**字体**
 
 - **JetBrainsMono Nerd Font**：安装到用户字体目录，并尽量应用到 Ghostty、Kitty、Alacritty、LXTerminal、Foot 等终端。
 
-## 🌍 支持平台
+## 支持平台
 
 | 平台 | 默认包管理器 |
 | --- | --- |
@@ -205,7 +205,7 @@ Linux 可选 Homebrew：
 
 脚本不会自动安装 Homebrew、rustup、第三方 apt 源、PPA、COPR，也不会执行 `curl | bash`。
 
-## 🔗 配置映射关系
+## 配置映射关系
 
 执行安装时，会把 `configs/` 下的配置软链接到目标 HOME。已有目标不会被直接覆盖，会先备份再链接。
 
@@ -225,7 +225,7 @@ Linux 可选 Homebrew：
 
 `configs/git/gitconfig` 只包含通用默认值，不含任何身份信息，并在末尾 include `~/.gitconfig.local`。链接时如果你已有 `~/.gitconfig`，它会先被复制为 `~/.gitconfig.local`（已存在则不覆盖），姓名、邮箱、签名和凭据设置因此继续生效。个人设置请写入 `~/.gitconfig.local`，例如 `git config --file ~/.gitconfig.local user.name "Your Name"`；`git config --global` 会顺着软链接改到仓库文件。
 
-## 🛠️ 常用命令速查
+## 常用命令速查
 
 | 目标操作 | 命令 |
 | --- | --- |
@@ -257,7 +257,7 @@ Linux 可选 Homebrew：
 | 运行安装安全测试 | `./test_install.sh` |
 | 运行 workspace 测试 | `./test_workspace.sh` |
 
-## 🔁 恢复与导入
+## 恢复与导入
 
 恢复只处理“指向本仓库的软链接”，不会删除普通文件。安装时生成的 `~/.gitconfig.local` 和 `~/.local/bin` 下的 `bat` / `fd` 链接会保留，不需要时可手动删除。
 
@@ -275,7 +275,7 @@ Linux 可选 Homebrew：
 
 脱敏报告写入 [scripts/sanitize_report.md](./scripts/sanitize_report.md)。
 
-## 📂 目录结构
+## 目录结构
 
 ```text
 .
@@ -292,6 +292,6 @@ Linux 可选 Homebrew：
 └── Brewfile.fonts         # Homebrew 字体依赖
 ```
 
-## 📄 License
+## License
 
 本项目使用 [MIT License](./LICENSE)。

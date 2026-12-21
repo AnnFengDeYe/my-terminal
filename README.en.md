@@ -1,4 +1,4 @@
-# 🚀 my-terminal
+# my-terminal
 
 [![CI](https://github.com/AnnFengDeYe/my-terminal/actions/workflows/ci.yml/badge.svg)](https://github.com/AnnFengDeYe/my-terminal/actions/workflows/ci.yml)
 ![Shell](https://img.shields.io/badge/Shell-Bash-4EAA25?logo=gnu-bash&logoColor=white)
@@ -13,7 +13,7 @@ While there is no shortage of excellent terminal tools, seamlessly integrating t
 
 It supports macOS, Debian, Ubuntu, Raspberry Pi OS, Arch Linux, and Fedora. The repository manages CLI tools, terminal fonts, and dotfile symlinks. The default entrypoint does not write to the system directly; all real writes require explicit confirmation, and existing configs are backed up before replacement.
 
-## 🖼️ Workspace Preview
+## Workspace Preview
 
 ![my-terminal workspace](assets/workspace-layout.jpg)
 
@@ -49,7 +49,7 @@ Start a workspace for another project:
 
 On startup, it detects the current terminal size and fits the tmux workspace to the full terminal window. When entering an existing workspace, it only syncs window size and preserves current pane ratios and zoom state, so enlarged panes are not reset to the default layout. Set `WORKSPACE_COLS` / `WORKSPACE_LINES` when you need a fixed size.
 
-### 🗂️ One workspace per project
+### One workspace per project
 
 `workplace` enters a single shared daily workspace by default. With `--project` (alias `wp`), every project gets its own. A project is the git repository that contains the directory, or the directory itself outside a repository, so running the command from any subdirectory, or pointing `--dir` at one, returns to the same workspace. The daily workspace and workspaces named with `--session` never count as the project workspace of a directory, even when they were started there.
 
@@ -66,7 +66,7 @@ On startup, it detects the current terminal size and fits the tmux workspace to 
 - Entering or switching to a running workspace leaves it the way it was: its window, its pane, and anything half typed.
 - When another command named `wp` is installed (WP-CLI, for example), the `wp` alias is not defined; use `workplace --project` instead.
 
-### 🤖 Agent window
+### Agent window
 
 The default agent config lives in `configs/workspace/agents.tsv`. This repository does not install Codex, Gemini, or any other AI CLI automatically; each pane only checks whether the configured command exists, starts it when available, and falls back to a shell when it is missing. To customize agents, set `WORKSPACE_AGENT_CONFIG=/path/to/agents.tsv`, create `~/.config/my-terminal/workspace_agents.tsv`, or create `.my-terminal/agents.tsv` inside a project:
 
@@ -110,7 +110,7 @@ Only panes whose agent holds the terminal receive the text. Panes sitting at a s
 
 **Know when an agent needs you.** When an agent rings the bell, `2:agent` in the status bar is marked with `!` and changes colour. If your CLI never rings the bell, `export WORKSPACE_AGENT_SILENCE=30` in your shell config: the agent window is marked with `~`, and the terminal bell rings once, after 30 quiet seconds.
 
-### 🔧 Repair and reset
+### Repair and reset
 
 `workplace` starts or enters the workspace. When entering an existing workspace, you are back at the window and pane you left, with anything half typed still there; it also performs a light, non-destructive repair: it restores managed window names, ordering, tmux hooks, and options without deleting unknown windows or stopping running tasks.
 
@@ -122,16 +122,16 @@ Run inside a workspace, these commands act on the workspace you are in; when the
 
 Pane border labels are stored by the workspace, so a program that rewrites the terminal title with escape sequences cannot change them.
 
-## ✨ Key Features
+## Key Features
 
-- **🌍 Cross-platform install**: detects the OS and uses the matching package manager: Homebrew, apt, pacman, or dnf. Linux can also use Homebrew when explicitly selected.
-- **🛡️ Safety first**: preview mode is read-only. It does not create files, install packages, or create symlinks. Real writes require `--yes`, and replacing existing configs requires `--backup`.
-- **🧩 Restorable configs**: existing configs are backed up next to the original target, for example `~/.zshrc.backup.20260507-160000`.
-- **🧪 Automated tests**: GitHub Actions runs Bash / zsh syntax checks, ShellCheck, temporary-HOME safety tests, and tmux workspace tests on both Ubuntu and macOS. Both test suites also run locally without touching your configs or tmux sessions.
-- **🤖 A workspace built for several agents**: one workspace per project, agents that work in parallel in their own git worktrees, and one command to ask all of them; agent configs that come with a project only run after you trust them.
-- **🎭 Privacy sanitization**: existing local configs can be imported into repository copies, with sensitive data sanitized only inside the repository.
+- **Cross-platform install**: detects the OS and uses the matching package manager: Homebrew, apt, pacman, or dnf. Linux can also use Homebrew when explicitly selected.
+- **Safety first**: preview mode is read-only. It does not create files, install packages, or create symlinks. Real writes require `--yes`, and replacing existing configs requires `--backup`.
+- **Restorable configs**: existing configs are backed up next to the original target, for example `~/.zshrc.backup.20260507-160000`.
+- **Automated tests**: GitHub Actions runs Bash / zsh syntax checks, ShellCheck, temporary-HOME safety tests, and tmux workspace tests on both Ubuntu and macOS. Both test suites also run locally without touching your configs or tmux sessions.
+- **A workspace built for several agents**: one workspace per project, agents that work in parallel in their own git worktrees, and one command to ask all of them; agent configs that come with a project only run after you trust them.
+- **Privacy sanitization**: existing local configs can be imported into repository copies, with sensitive data sanitized only inside the repository.
 
-## ⚡ Quick Start
+## Quick Start
 
 Enter the repository and start the interactive menu:
 
@@ -154,7 +154,7 @@ The menu defaults to Chinese. To use English:
 
 The default language can be changed in [setup.conf](./setup.conf).
 
-## 🧭 Menu Actions
+## Menu Actions
 
 | Option | Action | Writes to system |
 | --- | --- | --- |
@@ -166,11 +166,11 @@ The default language can be changed in [setup.conf](./setup.conf).
 | `l) Switch language` | Switches between Chinese and English menus | No |
 | `0) Exit` | Exits the installer | No |
 
-## 🧰 Included Tools
+## Included Tools
 
 This repository can automatically install and configure these tools:
 
-**💻 Core CLI / TUI**
+**Core CLI / TUI**
 
 - **Shell and prompt**: `zsh`, `zsh-syntax-highlighting`, `starship`
 - **CLI enhancements**: `eza`, `bat` / `batcat`, `zoxide`, `ripgrep`, `fd` / `fdfind`, `fzf`. Debian, Ubuntu, and Raspberry Pi OS install `bat` and `fd` as `batcat` and `fdfind`; the installer links them as `bat` and `fd` in `~/.local/bin` so the aliases, fzf previews, Yazi, and LazyVim can find them.
@@ -178,15 +178,15 @@ This repository can automatically install and configure these tools:
 - **Terminal and file workflow**: `tmux`, `yazi`
 - **Developer tools**: `neovim` / `nvim`, `lazygit`
 
-**🖥️ Optional GUI app**
+**Optional GUI app**
 
 - **Ghostty**: installed only through advanced options or `--install-gui-apps`. macOS uses the larger window profile; Linux / Raspberry Pi OS uses the smaller `70 x 20` profile.
 
-**🔤 Font**
+**Font**
 
 - **JetBrainsMono Nerd Font**: installed into the user font directory and applied where possible to Ghostty, Kitty, Alacritty, LXTerminal, Foot, and similar terminals.
 
-## 🌍 Supported Platforms
+## Supported Platforms
 
 | Platform | Default package manager |
 | --- | --- |
@@ -205,7 +205,7 @@ Optional Homebrew on Linux:
 
 The scripts do not automatically install Homebrew, rustup, third-party apt sources, PPAs, COPR repositories, or run `curl | bash`.
 
-## 🔗 Config Links
+## Config Links
 
 During install, configs under `configs/` are symlinked into the target HOME. Existing targets are never overwritten directly; they are backed up first.
 
@@ -225,7 +225,7 @@ During install, configs under `configs/` are symlinked into the target HOME. Exi
 
 `configs/git/gitconfig` holds shared defaults only. It carries no identity and ends by including `~/.gitconfig.local`. If you already have a `~/.gitconfig` when the link is created, it is copied to `~/.gitconfig.local` first (an existing one is never overwritten), so your name, email, signing, and credential settings keep working. Put personal settings in `~/.gitconfig.local`, for example `git config --file ~/.gitconfig.local user.name "Your Name"`; `git config --global` follows the symlink and edits the repository file.
 
-## 🛠️ Command Reference
+## Command Reference
 
 | Goal | Command |
 | --- | --- |
@@ -257,7 +257,7 @@ During install, configs under `configs/` are symlinked into the target HOME. Exi
 | Run install safety tests | `./test_install.sh` |
 | Run workspace tests | `./test_workspace.sh` |
 
-## 🔁 Restore and Import
+## Restore and Import
 
 Restore only touches symlinks managed by this repository. It does not delete normal files. The `~/.gitconfig.local` file and the `bat` / `fd` links in `~/.local/bin` created during install are kept; delete them by hand if you no longer want them.
 
@@ -275,7 +275,7 @@ Import only copies from the current HOME into repository `configs/`. It never wr
 
 The sanitization report is written to [scripts/sanitize_report.md](./scripts/sanitize_report.md).
 
-## 📂 Repository Layout
+## Repository Layout
 
 ```text
 .
@@ -292,6 +292,6 @@ The sanitization report is written to [scripts/sanitize_report.md](./scripts/san
 └── Brewfile.fonts         # Homebrew font dependencies
 ```
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](./LICENSE).
