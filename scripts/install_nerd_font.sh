@@ -151,7 +151,7 @@ verify_checksum() {
   archive_name="$(basename "$archive")"
 
   if ! grep -F " $archive_name" "$sums" > "$archive.sha256"; then
-    die "checksum for $archive_name not found in SHA256SUMS"
+    die "checksum for $archive_name not found in $(basename "$sums")"
   fi
 
   if command -v sha256sum >/dev/null 2>&1; then
@@ -224,9 +224,9 @@ install_font() {
   tmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/nerd-font.XXXXXX")"
   TMP_NERD_FONT_DIR="$tmp_dir"
   archive="$tmp_dir/$FONT_NAME.$ARCHIVE_EXT"
-  sums="$tmp_dir/SHA256SUMS"
+  sums="$tmp_dir/SHA-256.txt"
   font_url="$BASE_URL/$FONT_VERSION/$FONT_NAME.$ARCHIVE_EXT"
-  sums_url="$BASE_URL/$FONT_VERSION/SHA256SUMS"
+  sums_url="$BASE_URL/$FONT_VERSION/SHA-256.txt"
 
   cleanup() {
     [[ -n "${TMP_NERD_FONT_DIR:-}" ]] && rm -rf "$TMP_NERD_FONT_DIR"
