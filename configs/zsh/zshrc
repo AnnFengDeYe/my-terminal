@@ -173,6 +173,20 @@ fi
 # 4. Zsh 基础功能
 # ==========================================
 
+# 行编辑：固定使用 Emacs 键位（Ctrl+A / Ctrl+E / Ctrl+R）
+# zshenv 把 EDITOR 设为 nvim；zsh 发现 EDITOR 含有 "vi" 时会自动改用 vi 键位
+bindkey -e
+
+# 历史记录：macOS 的全局 zshrc 已配置；Debian、Ubuntu 等发行版默认不保存历史
+if [ -z "${HISTFILE:-}" ]; then
+  HISTFILE="${ZDOTDIR:-$HOME}/.zsh_history"
+  HISTSIZE=10000
+  SAVEHIST=10000
+  setopt inc_append_history  # 每条命令立即写入，多个 tmux pane 不会互相覆盖
+  setopt hist_ignore_dups    # 连续重复的命令只记一次
+  setopt hist_ignore_space   # 以空格开头的命令不记录
+fi
+
 # 自动补全
 autoload -Uz compinit
 compinit

@@ -458,10 +458,11 @@ if command -v zsh >/dev/null 2>&1; then
     zsh_out="$(
       HOME="$zsh_home" MY_TERMINAL_HOME="" zsh -f -c "
         $zsh_prelude
+        unset HISTFILE
         source '$REPO_ROOT/configs/zsh/zshenv'
         source '$REPO_ROOT/configs/zsh/zprofile'
         source '$REPO_ROOT/configs/zsh/zshrc'
-        print -r -- \"status=\$? workplace=\$(whence -w workplace) wpick=\$(whence -w wpick)\"
+        print -r -- \"status=\$? workplace=\$(whence -w workplace) wpick=\$(whence -w wpick) keymap=\$(bindkey -lL main) histfile=\$HISTFILE\"
       " 2>"$TMP_HOME/zsh-load.err" </dev/null
     )" || fail "zsh configs failed to load: $(cat "$TMP_HOME/zsh-load.err")"
     # A shell whose startup files end in a failure shows its first prompt as
@@ -469,6 +470,12 @@ if command -v zsh >/dev/null 2>&1; then
     [[ "$zsh_out" == "status=0 "* ]] || fail "zshrc should end successfully, got: $zsh_out"
     [[ "$zsh_out" == *"workplace=workplace: function"* ]] || fail "zshrc should define workplace, got: $zsh_out"
     [[ "$zsh_out" == *"wpick=wpick: alias"* ]] || fail "zshrc should define wpick, got: $zsh_out"
+    # zshenv sets EDITOR=nvim, and zsh switches to vi keys when EDITOR
+    # contains "vi" unless the keymap is chosen explicitly.
+    [[ "$zsh_out" == *"keymap=bindkey -A emacs main"* ]] || fail "zshrc should keep Emacs keys, got: $zsh_out"
+    # No global zshrc is read here, as on Debian and Ubuntu, so nothing else
+    # names a history file.
+    [[ "$zsh_out" == *"histfile=$zsh_home/.zsh_history" ]] || fail "zshrc should set a history file, got: $zsh_out"
     if grep -Eiq 'parse error|command not found|bad substitution' "$TMP_HOME/zsh-load.err"; then
       fail "zsh configs printed errors: $(cat "$TMP_HOME/zsh-load.err")"
     fi
