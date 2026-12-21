@@ -285,9 +285,18 @@ if command -v fzf >/dev/null 2>&1; then
     alias ff='fd --type f --hidden --follow --exclude .git --exclude node_modules --exclude .cache --exclude .cmake --exclude .zsh_sessions --exclude Library | fzf --preview "bat --color=always --style=numbers --line-range=:300 {}" --preview-window=right:60%:wrap'
   fi
 
-  # 加载 fzf shell 集成
+  # 加载 fzf shell 集成（Ctrl+T / Ctrl+R / Alt+C 与 ** 补全）
   if [ -f "$HOME/.fzf.zsh" ]; then
     source "$HOME/.fzf.zsh"
+  elif fzf --zsh >/dev/null 2>&1; then
+    # fzf 0.48 及以上：集成脚本内置在 fzf 里
+    source <(fzf --zsh)
+  elif [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ]; then
+    # Debian / Ubuntu / Raspberry Pi OS 的旧版 fzf 包：脚本随文档安装
+    source /usr/share/doc/fzf/examples/key-bindings.zsh
+    if [ -f /usr/share/doc/fzf/examples/completion.zsh ]; then
+      source /usr/share/doc/fzf/examples/completion.zsh
+    fi
   elif command -v brew >/dev/null 2>&1; then
     FZF_BASE="$(brew --prefix)/opt/fzf/shell"
 
