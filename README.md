@@ -74,7 +74,7 @@ Agent 默认配置来自 `configs/workspace/agents.tsv`。仓库不会自动安�
 # role	title	command	cwd
 agent-1	Codex	codex	worktree
 agent-2	Gemini	gemini	worktree
-agent-3	Claude	claude
+agent-3	Notes	-
 ```
 
 各列用 Tab 分隔，可以用多个 Tab 对齐；因此空列要写成 `-`，例如命令列写 `-` 表示只开一个 shell。第 4 列 `cwd` 可省略，表示 agent 在哪个目录启动：省略是 workspace 目录，`worktree` 是该 agent 专属的 git worktree，也可以写路径（相对 workspace 目录，或以 `/`、`~/` 开头）。Agent 进程能读到 `WORKSPACE_ROOT`、`WORKSPACE_AGENT_ROLE`、`WORKSPACE_AGENT_TITLE` 三个环境变量。
@@ -99,7 +99,7 @@ worktree 创建在仓库之外（`~/.local/share/my-terminal/worktrees/`，可�
 
 ```sh
 wsend "review the staged diff and list risky changes"
-wsend "只回答这一条" --to Claude          # 按 role 或标题筛选，逗号分隔
+wsend "只回答这一条" --to Gemini          # 按 role 或标题筛选，逗号分隔
 git diff --staged | wsend -               # 从标准输入读取
 wsend "先别提交" --no-enter               # 只粘贴，不回车
 ```

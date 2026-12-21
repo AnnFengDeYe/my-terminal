@@ -74,7 +74,7 @@ The default agent config lives in `configs/workspace/agents.tsv`. This repositor
 # role	title	command	cwd
 agent-1	Codex	codex	worktree
 agent-2	Gemini	gemini	worktree
-agent-3	Claude	claude
+agent-3	Notes	-
 ```
 
 Columns are separated by tabs, and several tabs may be used to align them; an empty column is therefore written as `-`, for example `-` in the command column for a plain shell. The optional 4th column, `cwd`, is where the agent starts: leaving it out means the workspace directory, `worktree` means a git worktree of its own, and anything else is a path (relative to the workspace directory, or starting with `/` or `~/`). The agent process can read `WORKSPACE_ROOT`, `WORKSPACE_AGENT_ROLE`, and `WORKSPACE_AGENT_TITLE` from its environment.
@@ -99,7 +99,7 @@ Worktrees are created outside the repository (`~/.local/share/my-terminal/worktr
 
 ```sh
 wsend "review the staged diff and list risky changes"
-wsend "answer this one only" --to Claude   # filter by role or title, comma-separated
+wsend "answer this one only" --to Gemini   # filter by role or title, comma-separated
 git diff --staged | wsend -                # read the text from stdin
 wsend "do not commit yet" --no-enter       # paste without pressing Enter
 ```
